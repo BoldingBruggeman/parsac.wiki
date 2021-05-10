@@ -2,7 +2,7 @@
 
 ## How are observations from different variables weighted?
 
-parsac’s optimisation routine [maximizes the (log) likelihood](https://en.wikipedia.org/wiki/Maximum_likelihood_estimation). This combines all model-observations differences (after transformation, if that’s activated), each weighted by the reciprocal of its “standard deviation” (formally, squares of the differences divided by their variance). This standard deviation is currently a constant for each observed variable, it cannot yet depend on time and/or depth. It can be prescribed in your xml configuration file by adding an attribute sd=”<VALUE>” to the observed variable. If it is not prescribed, parsac will instead estimate it from the model-observation differences. In that case, a variable that the model cannot capture well will automatically get a higher sd. 
+parsac’s optimisation routine [maximizes the (log) likelihood](https://en.wikipedia.org/wiki/Maximum_likelihood_estimation). This combines all model-observations differences (after transformation, if that’s activated), each weighted by the reciprocal of its “standard deviation” (formally, squares of the differences divided by their variance). This standard deviation is currently a constant for each observed variable, it cannot yet depend on time and/or depth. It can be prescribed in your xml configuration file by adding an attribute sd=”<VALUE>” to the observed variable. If it is not prescribed, parsac will instead [estimate it from the model-observation differences](https://en.wikipedia.org/wiki/Standard_deviation#Corrected_sample_standard_deviation). In that case, a variable that the model cannot capture well will automatically get a higher sd. 
 
 This have several consequences:
 
