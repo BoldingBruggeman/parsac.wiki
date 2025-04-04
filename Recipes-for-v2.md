@@ -49,3 +49,32 @@ def add_parameter(name, **kwargs):
 add_parameter("mu", minimum=0.01, maximum=2.0, logscale=True)
 add_parameter("K", minimum=0.0, maximum=5.0)
 ```
+
+# Simultaneously calibrating multiple GOTM setups
+
+Here, four GOTM simulations are set up (subdirectories `A`, `B`, `C`, `D`).
+A single parameter in `gotm.yaml` is then selected flor calibration.
+The `get_shared_parameter` links this parameter to the first GOTM setup (`A`)
+and then configures the other three setups (`B`, `C`, `D`) to use the
+parameter value from `A` through the calibration.
+
+```python
+sim_a = parsac.job.gotm.Simulation("./A", executable="./gotm.exe")
+sim_b = parsac.job.gotm.Simulation("./B", executable="./gotm.exe")
+sim_c = parsac.job.gotm.Simulation("./C", executable="./gotm.exe")
+sim_d = parsac.job.gotm.Simulation("./D", executable="./gotm.exe")
+
+def get_shared_parameter(fn, pn):
+    p = sim_a.get_parameter(fn, pn)
+    sim_b.get_parameter(fn, pn).infer(lambda x: x, p)
+    sim_c.get_parameter(fn, pn).infer(lambda x: x, p)
+    sim_d.get_parameter(fn, pn).infer(lambda x: x, p)
+    return p
+
+job.add_parameter(
+    get_shared_parameter("gotm.yaml", "turbulence/turb_param/k_min"),
+    1.0e-7,
+    1.0e-5,
+    logscale=True,
+)
+```
