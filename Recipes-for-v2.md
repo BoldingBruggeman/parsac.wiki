@@ -15,3 +15,23 @@ for k, v in fy["instances/msi_ergom1/parameters"].items():
             dist,
         )
 ```
+
+# Log-normally distributed targets, scale factors
+
+Here chlorophyll is assumed to be log-normally distributed, as specified by the `logscale=True` argument below.
+This also requires a `minimum` to be provided. Observations and model values lower than this minimum value will
+be set to `minimum` before the model-observation difference is calculated.
+
+```
+job.add_target(
+    sim.request_comparison(
+        "result.nc",
+        "msi_ergom1_pp+msi_ergom1_ff+msi_ergom1_bb",
+        "L4/obs/total_chl.dat",
+        obs_file_format=TextFormat.DEPTH_EXPLICIT,
+    ),
+    estimate_scale_factor=True,
+    logscale=True,
+    minimum=0.01,
+)
+```
