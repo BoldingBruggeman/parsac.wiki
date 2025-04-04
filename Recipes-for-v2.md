@@ -22,7 +22,7 @@ Here chlorophyll is assumed to be log-normally distributed, as specified by the 
 This also requires a `minimum` to be provided. Observations and model values lower than this minimum value will
 be set to `minimum` before the model-observation difference is calculated.
 
-```
+```python
 job.add_target(
     sim.request_comparison(
         "result.nc",
