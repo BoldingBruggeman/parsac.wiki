@@ -19,7 +19,7 @@ for k, v in fy["instances/msi_ergom1/parameters"].items():
 # Log-normally distributed targets, scale factors
 
 Here chlorophyll (or more precisely: the model-observation difference in chlorophyll) is assumed to be log-normally distributed, as specified by the `logscale=True` argument below.
-This also requires a positive `minimum` to be provided. Observations and model values lower than this minimum value will
+This also requires a positive `minimum` to be provided, which values will be clipped to: observations and model values lower than the minimum value will
 be set to `minimum` before the model-observation difference is calculated.
 
 ```python
