@@ -38,7 +38,7 @@ job.add_target(
 
 # Synchonizing parameter values
 
-Here a single value for a phytoplankton parameter applied to four different phytoplankton types:
+Here a single value for each phytoplankton parameter is applied to four different phytoplankton types:
 
 ```python
 def add_parameter(name, **kwargs):
@@ -46,6 +46,6 @@ def add_parameter(name, **kwargs):
     for phyto in ["P1", "P2", "P3"]:
         p = sim.get_parameter("fabm.yaml", "instances/{phyto}/parameters/{name}")
         p.infer(lambda x: x, ref)
-add_parameter("mu", minmimum=0.01, maximum=2.0, logscale=True)
-add_parameter("K", minmimum=0.0, maximum=5.0)
+add_parameter("mu", minimum=0.01, maximum=2.0, logscale=True)
+add_parameter("K", minimum=0.0, maximum=5.0)
 ```
