@@ -35,3 +35,16 @@ job.add_target(
     minimum=0.01,
 )
 ```
+
+# Synchonizing parameter values
+
+Here a single value for a phytoplankton parameter applied to four different phytoplankton types:
+
+```python
+def add_parameter(name, **kwargs):
+    ref = job.add_parameter(name, **kwargs)
+    for phyto in ["P1", "P2", "P3"]:
+        p = sim.get_parameter("fabm.yaml", "instances/{phyto}/parameters/{name}")
+        p.infer(lambda x: x, ref)
+add_parameter("fabm.yaml", "mu", minmimum=0.01, maximum=2.0, logscale=True)
+```
