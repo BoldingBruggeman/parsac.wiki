@@ -46,5 +46,6 @@ def add_parameter(name, **kwargs):
     for phyto in ["P1", "P2", "P3"]:
         p = sim.get_parameter("fabm.yaml", "instances/{phyto}/parameters/{name}")
         p.infer(lambda x: x, ref)
-add_parameter("fabm.yaml", "mu", minmimum=0.01, maximum=2.0, logscale=True)
+add_parameter("mu", minmimum=0.01, maximum=2.0, logscale=True)
+add_parameter("K", minmimum=0.0, maximum=5.0)
 ```
