@@ -41,8 +41,8 @@ job.add_target(
 Here a single value for each phytoplankton parameter is applied to four different phytoplankton types:
 
 ```python
-def add_parameter(name, **kwargs):
-    ref = job.add_parameter(name, **kwargs)
+def add_parameter(name, *args, **kwargs):
+    ref = job.add_parameter(name, *args, **kwargs)
     for phyto in ["P1", "P2", "P3"]:
         p = sim.get_parameter("fabm.yaml", "instances/{phyto}/parameters/{name}")
         p.infer(lambda x: x, ref)
