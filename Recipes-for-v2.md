@@ -44,7 +44,7 @@ Here a single value for each phytoplankton parameter is applied to four differen
 def add_parameter(name, *args, **kwargs):
     ref = job.add_parameter(name, *args, **kwargs)
     for phyto in ["P1", "P2", "P3"]:
-        p = sim.get_parameter("fabm.yaml", "instances/{phyto}/parameters/{name}")
+        p = sim.get_parameter("fabm.yaml", f"instances/{phyto}/parameters/{name}")
         p.infer(lambda x: x, ref)
 add_parameter("mu", minimum=0.01, maximum=2.0, logscale=True)
 add_parameter("K", minimum=0.0, maximum=5.0)
